@@ -197,6 +197,7 @@
     <script src="port.js"></script>
 
 
+
 <script type="module">
 import { createClient } from
     "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -208,7 +209,9 @@ const supabase = createClient(
 
 const form = document.getElementById("signupForm");
 const button = document.getElementById("regibut");
+const socialButtons = document.querySelectorAll(".link #iner");
 
+// Normal email signup — keep existing behavior
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -222,8 +225,8 @@ form.addEventListener("submit", async function (event) {
 
     try {
         const { data, error } = await supabase.auth.signUp({
-            email: email,
-            password: password,
+            email,
+            password,
             options: {
                 data: {
                     first_name: firstName,
@@ -235,9 +238,9 @@ form.addEventListener("submit", async function (event) {
         if (error) throw error;
 
         if (data.session) {
-            alert("Account created successfully! You can now log in.");
+            alert("Account created successfully!");
         } else {
-            alert("Account created! Check your email to confirm your account, then log in.");
+            alert("Account created! Check your email to confirm your account.");
         }
 
         window.location.href = "./login.html";
@@ -249,7 +252,55 @@ form.addEventListener("submit", async function (event) {
         button.textContent = "Register";
     }
 });
+
+// Google signup
+async function socialSignup(provider, clickedButton) {
+    clickedButton.style.pointerEvents = "none";
+
+    try {
+        const { error } = await supabase.auth.signInWithOAuth({
+            provider,
+            options: {
+                redirectTo: window.location.origin +
+                    window.location.pathname
+            }
+        });
+
+        if (error) throw error;
+
+    } catch (error) {
+        alert(error.message || "Social signup failed. Please try again.");
+        clickedButton.style.pointerEvents = "auto";
+    }
+}
+
+// First button = Facebook, second button = Google
+if (socialButtons[0]) {
+    socialButtons[0].style.cursor = "pointer";
+    socialButtons[0].addEventListener("click", function () {
+        socialSignup("facebook", this);
+    });
+}
+
+if (socialButtons[1]) {
+    socialButtons[1].style.cursor = "pointer";
+    socialButtons[1].addEventListener("click", function () {
+        socialSignup("google", this);
+    });
+}
+
+// Show / hide password
+const togglePassword = document.getElementById("togglePassword");
+const passwordInput = document.getElementById("password");
+
+if (togglePassword && passwordInput) {
+    togglePassword.addEventListener("click", function () {
+        passwordInput.type =
+            passwordInput.type === "password" ? "text" : "password";
+    });
+}
 </script>
+
 
 <footer>© 2026 Namani. All Rights Reserved.</footer>
 </body>
