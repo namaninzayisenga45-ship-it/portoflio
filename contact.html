@@ -3,45 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Me</title>
+    <meta name="description" content="Contact NZAYISENGA Namani about frontend development, UI/UX design, and digital projects.">
+    <title>Contact | NZAYISENGA Namani</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="site-palette contact-body">
 
    <div class="contact">
 
-        <div class="header">
+        <header class="header site-header">
 
             <div class="log">
-                <a href="#Home">
-                    <img src="./logo.jpeg" alt="">
+                <a href="index.html" aria-label="NZAYISENGA Namani home">
+                    <img src="./logo.jpeg" alt="NZAYISENGA Namani">
                 </a>
             </div>
 
-            <div class="middle">
-                <a href="index.html" id="h">Home</a>
-                <a href="about.html" id="a">About</a>
-                <a href="education.html" id="a">Education</a>
-                <a href="Service.html" id="h">Service</a>
-                <a href="Skills.html" id="a">Skills</a>
-                <a href="project.html" id="h">project</a>
-                <a href="blog.html" id="a">Blog</a>
-                <a href="contact.html" id="h">Contact me</a>
+            <nav class="middle" aria-label="Main navigation">
+                <a href="index.html" class="nav-blue">Home</a>
+                <a href="about.html" class="nav-gold">About</a>
+                <a href="education.html" class="nav-gold">Education</a>
+                <a href="Service.html" class="nav-blue">Services</a>
+                <a href="Skills.html" class="nav-gold">Skills</a>
+                <a href="project.html" class="nav-blue">Projects</a>
+                <a href="blog.html" class="nav-gold">Blog</a>
+                <a href="contact.html" class="nav-blue" aria-current="page">Contact</a>
+                <a href="login.html" class="nav-gold nav-login">Login</a>
                 
-            </div>
+            </nav>
 
-            <div class="reg">
-                <a href="login.html" id="log">Login</a>
-                <a href="signup.html" id="sign">Sign up</a>
-            </div>
+        </header>
 
-        </div>
+        <main class="cocontainer" style="background-image: url(./bacphon.png);">
 
-        <div class="cocontainer" style="background-image: url(./bacphon.png);">
-
-            <h4 id="contactdesigner">
+            <h1 id="contactdesigner">
                 <strong>Contact Designer</strong>
-            </h4>
+            </h1>
 
             <div class="inform">
 
@@ -75,38 +72,45 @@
 
                 <div class="box">
 
-                    <h3 id="write">Write message</h3>
+                    <h2 id="write">Write a Message</h2>
 
                    
 <form id="contactForm">
 
+    <label for="visitorName">Your name</label>
     <input
         type="text"
         name="name"
         id="visitorName"
         placeholder="Your name"
+        autocomplete="name"
+        maxlength="100"
         required
     >
 
+    <label for="visitorEmail">Your email</label>
     <input
         type="email"
         name="email"
         id="visitorEmail"
         placeholder="Your email"
+        autocomplete="email"
+        maxlength="254"
         required
     >
 
+    <label for="visitorMessage">Your message</label>
     <textarea
         class="message"
         name="message"
         id="visitorMessage"
         placeholder="Write your message..."
+        maxlength="5000"
         required
     ></textarea>
 
     <button type="submit" id="send">Send</button>
-
-    <!-- <p id="contactStatus"></p> -->
+    <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
 
 </form>
 
@@ -114,14 +118,11 @@
                     <p id="cop">
                         Feel free to Call any time,i’am here for you
                     </p>
-<footer>© 2026 Namani. All Rights Reserved.</footer>
                 </div>
-
             </div>
+        </main>
 
-        </div>
-                        
-
+        <footer class="contact-footer">© 2026 Namani. All Rights Reserved.</footer>
     </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

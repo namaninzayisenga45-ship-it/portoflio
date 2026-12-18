@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body style="background-color: #2e0707;">
+<body class="site-palette" style="background-color: #2e0707;">
 
     <div class="loginpage">
 
@@ -26,15 +26,16 @@
         <span></span>
     </button>
 
-    <nav class="menubar" id="mainMenu">
-        <a href="index.html" id="h">Home</a>
-        <a href="about.html" id="a">About</a>
-        <a href="education.html" id="a">Education</a>
-        <a href="Service.html" id="h">Services</a>
-        <a href="Skills.html" id="a">Skills</a>
-        <a href="project.html" id="h">Project</a>
-        <a href="blog.html" id="a">Blog</a>
-        <a href="contact.html" id="h">Contact me</a>
+    <nav class="menubar" id="mainMenu" aria-label="Main navigation">
+        <a href="index.html" class="nav-blue">Home</a>
+        <a href="about.html" class="nav-gold">About</a>
+        <a href="education.html" class="nav-gold">Education</a>
+        <a href="Service.html" class="nav-blue">Services</a>
+        <a href="Skills.html" class="nav-gold">Skills</a>
+        <a href="project.html" class="nav-blue">Project</a>
+        <a href="blog.html" class="nav-gold">Blog</a>
+        <a href="contact.html" class="nav-blue">Contact me</a>
+        <a href="login.html" class="nav-gold nav-login" aria-current="page">Login</a>
     </nav>
                     <a href="index.html">Home</a>
                 </h4>
@@ -133,60 +134,6 @@
 
             <div class="logpic">
 
-<script type="module">
-import { createClient } from
-    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-const supabase = createClient(
-    "https://ohkvknhqbknocrytirbp.supabase.co",
-    "sb_publishable_E_TagxG-byimvX81ZsEGOw_F-gUyL45"
-);
-
-const form = document.getElementById("signupForm");
-const button = document.getElementById("regibut");
-
-form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    const firstName = document.getElementById("firstName").value.trim();
-    const secondName = document.getElementById("secondName").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    button.disabled = true;
-    button.textContent = "Registering...";
-
-    try {
-        const { data, error } = await supabase.auth.signUp({
-            email: email,
-            password: password,
-            options: {
-                data: {
-                    first_name: firstName,
-                    second_name: secondName
-                }
-            }
-        });
-
-        if (error) throw error;
-
-        if (data.session) {
-            alert("Account created successfully! You can now log in.");
-        } else {
-            alert("Account created! Check your email to confirm your account, then log in.");
-        }
-
-        window.location.href = "./login.html";
-
-    } catch (error) {
-        alert(error.message || "Registration failed. Please try again.");
-    } finally {
-        button.disabled = false;
-        button.textContent = "Register";
-    }
-});
-</script>
-
                 <img
                     id="loginpic"
                     src="./Screenshot from 2026-09-24 12-01-17.png"
@@ -216,6 +163,25 @@ const ADMIN_USER_ID = "a0dca848-6e1e-4aae-8a02-20285c697ba8";
 
 const loginForm = document.getElementById("loginForm");
 const loginButton = document.getElementById("logBut");
+
+function isRetryableFetchError(error) {
+    return error?.name === "AuthRetryableFetchError" ||
+        (error instanceof TypeError && error.message === "Failed to fetch");
+}
+
+async function signInWithRetry(email, password) {
+    const signIn = () => supabase.auth.signInWithPassword({ email, password });
+
+    try {
+        const result = await signIn();
+        if (!isRetryableFetchError(result.error)) return result;
+    } catch (error) {
+        if (!isRetryableFetchError(error)) throw error;
+    }
+
+    await new Promise((resolve) => window.setTimeout(resolve, 700));
+    return signIn();
+}
 
 document.getElementById("forgotPassword").addEventListener("click", async (event) => {
     event.preventDefault();
@@ -248,10 +214,7 @@ loginForm.addEventListener("submit", async function (event) {
         const email = document.getElementById("loginEmail").value.trim();
         const password = document.getElementById("loginPassword").value;
 
-        const { data, error } = await supabase.auth.signInWithPassword({
-            email,
-            password
-        });
+        const { data, error } = await signInWithRetry(email, password);
 
         if (error) throw error;
 
@@ -265,7 +228,9 @@ window.location.href = "./namani-dashboard/admin.html";
 
 
     } catch (error) {
-        alert(error.message);
+        alert(isRetryableFetchError(error)
+            ? "Unable to reach the login service. Check your internet connection and try again."
+            : error.message);
         loginButton.disabled = false;
         loginButton.textContent = "Login";
     }

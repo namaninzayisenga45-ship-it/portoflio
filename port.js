@@ -220,11 +220,10 @@ async function loadPortfolioSkills() {
         name.textContent = skill.name;
         skillsContainer.appendChild(name);
 
-        if (skill.level) {
-            const level = document.createElement("p");
-            level.textContent = skill.level;
-            levelsContainer.appendChild(level);
-        }
+        const level = document.createElement("p");
+        level.textContent = skill.level || "";
+        if (!skill.level) level.setAttribute("aria-hidden", "true");
+        levelsContainer.appendChild(level);
     });
 }
 

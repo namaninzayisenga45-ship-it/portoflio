@@ -3,75 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service</title>
+    <meta name="description" content="Explore the website development, UI/UX design, and digital marketing services offered by NZAYISENGA Namani.">
+    <title>Services | NZAYISENGA Namani</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="site-palette">
     <div class="service">
-      
-      <div class="header">
+      <header class="header site-header">
         <div class="log">
-        <a href="#Home" ><img src="./logo.jpeg" alt=""></a>
-    </div>
-    <div class="middle">
-        <a href="index.html" id="h">Home</a>
-        <a href="about.html" id="a">About</a>
-        <a href="education.html" id="a">Education</a>
-        <a href="Service.html" id="h">Service</a>
-        <a href="Skills.html" id="a">Skills</a>
-        <a href="project.html" id="h">project</a>
-        <a href="blog.html" id="a">Blog</a>
-        <a href="contact.html" id="h">Contact me</a>
-        
+            <a href="index.html" aria-label="NZAYISENGA Namani home"><img src="./logo.jpeg" alt="NZAYISENGA Namani"></a>
         </div>
-        <div class="reg">
-        <a href="login.html" id="log">Login</a>
-        <a href="signup.html" id="sign">Sign up</a>
+        <nav class="middle" aria-label="Main navigation">
+            <a href="index.html" class="nav-blue">Home</a>
+            <a href="about.html" class="nav-gold">About</a>
+            <a href="education.html" class="nav-gold">Education</a>
+            <a href="Service.html" class="nav-blue" aria-current="page">Services</a>
+            <a href="Skills.html" class="nav-gold">Skills</a>
+            <a href="project.html" class="nav-blue">Projects</a>
+            <a href="blog.html" class="nav-gold">Blog</a>
+            <a href="contact.html" class="nav-blue">Contact</a>
+            <a href="login.html" class="nav-gold nav-login">Login</a>
+        </nav>
+      </header>
+      <main class="serv">
+        <div class="servheader">
+            <h1 id="our">Our <span id="service">Services</span></h1>
         </div>
-
-    </div>
-    <div class="serv">
-        <h1><div class="servheader">
-        <h4 id="our"><strong>Our</strong></h4> <h4 id="service"><strong>Services</strong></h4>
-        </div></h1>
         <div class="boxes">
-       
-
- <div class="web">
-    <h3>WEB Developer</h3>
-I build responsive and user-<br>
-friendly websites with clean code,<br> 
-modern technologies, and a<br> 
-strong focus on performance,<br>
- accessibility, and seamless<br>
-  experiences across devices.<br>
-       <a href="./Webnow.jpeg"><button id="read" type="button" >Read More</button></a>
-</div>
-<div class="web">
-    <h3>UI/UX Design</h3>
-    I design intuitive and visually<br>
-appealing interfaces with a<br>
-strong focus on user needs,<br>
-clear navigation, and seamless<br>
-digital experiences.<br>
-
-   <a href="./UInow.jpeg"><button id="read" type="button" >Read More</button></a>
-</div>
-<div class="web">
-    <h3>Digital Marketing</h3>
-    I build powerful digital strategies that<br> 
-    boost brand visibility, engage<br>
-    audiences, and drive business<br>
-    growth,while creating lasting<br>
-    customer connections and online<br>
-    success.<br>
-
-    <a href="./digitnow.jpeg"><button id="read" type="button" >Read More</button></a>
-</div>
-
- </div>
-<footer>© 2026 Namani. All Rights Reserved.</footer>
-
+            <article class="web">
+                <h2>Web Development</h2>
+                <p>I build responsive, user-friendly websites with clean code and a focus on performance, accessibility, and consistent experiences across devices.</p>
+                <a class="read-more" href="./Webnow.jpeg">Read More</a>
+            </article>
+            <article class="web">
+                <h2>UI/UX Design</h2>
+                <p>I design clear, visually engaging interfaces with a focus on user needs, straightforward navigation, and useful digital experiences.</p>
+                <a class="read-more" href="./UInow.jpeg">Read More</a>
+            </article>
+            <article class="web">
+                <h2>Digital Marketing</h2>
+                <p>I help businesses improve their online visibility, engage audiences, and build stronger connections with customers through digital marketing.</p>
+                <a class="read-more" href="./digitnow.jpeg">Read More</a>
+            </article>
+        </div>
+      </main>
+      <footer>© 2026 Namani. All Rights Reserved.</footer>
     </div>
     <script src="port.js"></script>
 </body>

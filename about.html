@@ -3,59 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me</title>
+    <meta name="description" content="Learn about NZAYISENGA Namani and his interest in frontend development and creating responsive, user-friendly websites.">
+    <title>About | NZAYISENGA Namani</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="site-palette">
     
     <div class="about">
-      <div class="header">
+      <header class="header site-header">
         <div class="log">
-        <a href="#Home" ><img src="./logo.jpeg" alt=""></a>
-    </div>
-    <div class="middle">
-        <a href="index.html" id="h">Home</a>
-        <a href="about.html" id="a">About</a>
-        <a href="education.html" id="a">Education</a>
-        <a href="Service.html" id="h">Service</a>
-        <a href="Skills.html" id="a">Skills</a>
-        <a href="project.html" id="h">project</a>
-        <a href="blog.html" id="a">Blog</a>
-        <a href="contact.html" id="h">Contact me</a>
-        
+            <a href="index.html" aria-label="NZAYISENGA Namani home"><img src="./logo.jpeg" alt="NZAYISENGA Namani"></a>
         </div>
-        <div class="reg">
-        <a href="login.html" id="log">Login</a>
-        <a href="signup.html" id="sign">Sign up</a>
-        </div>
-
-    </div>
-    <div class="Aboutme">
+        <nav class="middle" aria-label="Main navigation">
+            <a href="index.html" class="nav-blue">Home</a>
+            <a href="about.html" class="nav-gold" aria-current="page">About</a>
+            <a href="education.html" class="nav-gold">Education</a>
+            <a href="Service.html" class="nav-blue">Services</a>
+            <a href="Skills.html" class="nav-gold">Skills</a>
+            <a href="project.html" class="nav-blue">Projects</a>
+            <a href="blog.html" class="nav-gold">Blog</a>
+            <a href="contact.html" class="nav-blue">Contact</a>
+            <a href="login.html" class="nav-gold nav-login">Login</a>
+        </nav>
+      </header>
+    <main class="Aboutme">
        <div class="image-container">
-        <img class="image2" src="./ChatGPT Image Sep 15, 2026, 11_18_44 AM.png" alt="">
-        <img class="image1" src="./Ellipse 6.png" alt="">
+        <div class="portrait-clip">
+         <img class="image2" src="./ChatGPT Image Sep 15, 2026, 11_18_44 AM.png" alt="Portrait of NZAYISENGA Namani">
+        </div>
+        <img class="image-head" src="./ChatGPT Image Sep 15, 2026, 11_18_44 AM.png" alt="" aria-hidden="true">
+        <img class="image1" src="./Ellipse 6.png" alt="" aria-hidden="true">
        </div>
         <div class="words">
-        <h2>ABOUT ME</h2>
-         <h3>Frontend Developer</h3>
-<p>I'm a passionate Frontend Developer <br>
-focused on creating clean, responsive<br>
-, and user-friendly websites. I enjoy<br> 
-turning ideas into real digital experiences<br> 
-and bringing designs to life with code.<br>
-</p>
-<button type="button" id="seeMoreBtn" onclick="goToBlog()">
-    See More
-</button>
-        
- 
+            <h1>About Me</h1>
+            <h2>Frontend Developer</h2>
+            <p>
+                I’m a frontend developer focused on creating clean,
+                responsive, and user-friendly websites. I enjoy turning
+                ideas into digital experiences and bringing designs to life
+                with code.
+            </p>
+            <a class="about-more" href="blog.html">Read My Blog</a>
 </div>
-
-    </div>
+    </main>
 <footer>© 2026 Namani. All Rights Reserved.</footer>
     </div>
-
-       </div>
      
        <script src="port.js"></script>
 </body>

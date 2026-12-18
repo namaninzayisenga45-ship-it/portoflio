@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body style="background-color: rgb(54, 8, 8);" justify-content: center; align-items: center;>
+<body class="site-palette" style="background-color: rgb(54, 8, 8);">
 
     <div class="registerpage">
 
@@ -26,15 +26,16 @@
         <span></span>
     </button>
 
-    <nav class="menubar" id="mainMenu">
-        <a href="index.html" id="h">Home</a>
-        <a href="about.html" id="a">About</a>
-        <a href="education.html" id="a">Education</a>
-        <a href="Service.html" id="h">Services</a>
-        <a href="Skills.html" id="a">Skills</a>
-        <a href="project.html" id="h">Project</a>
-        <a href="blog.html" id="a">Blog</a>
-        <a href="contact.html" id="h">Contact me</a>
+    <nav class="menubar" id="mainMenu" aria-label="Main navigation">
+        <a href="index.html" class="nav-blue">Home</a>
+        <a href="about.html" class="nav-gold">About</a>
+        <a href="education.html" class="nav-gold">Education</a>
+        <a href="Service.html" class="nav-blue">Services</a>
+        <a href="Skills.html" class="nav-gold">Skills</a>
+        <a href="project.html" class="nav-blue">Project</a>
+        <a href="blog.html" class="nav-gold">Blog</a>
+        <a href="contact.html" class="nav-blue">Contact me</a>
+        <a href="login.html" class="nav-gold nav-login">Login</a>
         
     </nav>
                     <a href="index.html">Home</a>
@@ -166,7 +167,7 @@
                     </div> -->
 
 
-                    <div id="iner">
+                    <div id="iner" data-provider="google">
 
                         <img
                             src="./contgoo.png"
@@ -193,9 +194,6 @@
 
         </div>
 
-    </div>
-
-
     <script src="port.js"></script>
 
 
@@ -211,7 +209,7 @@ const supabase = createClient(
 
 const form = document.getElementById("signupForm");
 const button = document.getElementById("regibut");
-const socialButtons = document.querySelectorAll(".link #iner");
+const socialButtons = document.querySelectorAll(".link #iner[data-provider]");
 
 // Normal email signup — keep existing behavior
 form.addEventListener("submit", async function (event) {
@@ -280,31 +278,13 @@ async function socialSignup(provider, clickedButton) {
 }
 
 
-// First button = Facebook, second button = Google
-if (socialButtons[0]) {
-    socialButtons[0].style.cursor = "pointer";
-    socialButtons[0].addEventListener("click", function () {
-        socialSignup("facebook", this);
+socialButtons.forEach((button) => {
+    button.style.cursor = "pointer";
+    button.addEventListener("click", function () {
+        socialSignup(this.dataset.provider, this);
     });
-}
+});
 
-if (socialButtons[1]) {
-    socialButtons[1].style.cursor = "pointer";
-    socialButtons[1].addEventListener("click", function () {
-        socialSignup("google", this);
-    });
-}
-
-// Show / hide password
-const togglePassword = document.getElementById("togglePassword");
-const passwordInput = document.getElementById("password");
-
-if (togglePassword && passwordInput) {
-    togglePassword.addEventListener("click", function () {
-        passwordInput.type =
-            passwordInput.type === "password" ? "text" : "password";
-    });
-}
 </script>
 
 

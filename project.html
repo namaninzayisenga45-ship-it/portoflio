@@ -3,39 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Browse projects by NZAYISENGA Namani, including web design, a calculator, a shopping cart, and digital training work.">
+    <title>Projects | NZAYISENGA Namani</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="site-palette">
     <div class="project">
-        <div class="header">
+        <header class="header site-header">
         <div class="log">
-        <a href="#Home" ><img src="./logo.jpeg" alt=""></a>
+        <a href="index.html" aria-label="NZAYISENGA Namani home"><img src="./logo.jpeg" alt="NZAYISENGA Namani"></a>
     </div>
-    <div class="middle">
-        <a href="index.html" id="h">Home</a>
-        <a href="about.html" id="a">About</a>
-        <a href="education.html" id="a">Education</a>
-        <a href="Service.html" id="h">Service</a>
-        <a href="Skills.html" id="a">Skills</a>
-        <a href="project.html" id="h">project</a>
-        <a href="blog.html" id="a">Blog</a>
-        <a href="contact.html" id="h">Contact me</a>
+    <nav class="middle" aria-label="Main navigation">
+        <a href="index.html" class="nav-blue">Home</a>
+        <a href="about.html" class="nav-gold">About</a>
+        <a href="education.html" class="nav-gold">Education</a>
+        <a href="Service.html" class="nav-blue">Services</a>
+        <a href="Skills.html" class="nav-gold">Skills</a>
+        <a href="project.html" class="nav-blue" aria-current="page">Projects</a>
+        <a href="blog.html" class="nav-gold">Blog</a>
+        <a href="contact.html" class="nav-blue">Contact</a>
+        <a href="login.html" class="nav-gold nav-login">Login</a>
         
-        </div>
-        <div class="reg">
-        <a href="login.html" id="log">Login</a>
-        <a href="signup.html" id="sign">Sign up</a>
-        </div>
-
-    </div> 
-    <div class="projectpic">
-        <h4 id="service"><strong>Services</strong></h4>
-        <div id="portfolioProjects"></div>
+        </nav>
+    </header>
+    <main class="projectpic">
+        <h1 class="project-heading">My Projects</h1>
+        <div id="portfolioProjects" aria-live="polite"></div>
         <div class="first">
             <div class="image-box">
 
-    <img src="./Frame 10 (1.png" width="380px" height="188px" alt="">
+    <img src="./Frame 10 (1.png" width="380" height="188" alt="Portfolio website design preview">
 
     <div class="mask">
         <h3>Portfolio Website</h3>
@@ -46,17 +43,16 @@
  and <br>experience in
   frontend development.
 </p>
-    <a href="https://www.figma.com/design/s3BcynvNaETo8mU8vwVTqe/Untitled?node-id=2-2&t=X48bcbZCgB9T4WmZ-1"><div id="imgs">
-    <img class="imgs1" src="./pricon/Ellipse 2.png" alt="">
+    <a class="project-launch-link" href="https://www.figma.com/design/s3BcynvNaETo8mU8vwVTqe/Untitled?node-id=2-2&t=X48bcbZCgB9T4WmZ-1" aria-label="View portfolio website design"><span class="project-launch-icon">
     <img class="imgs2" src="./pricon/Vector.png" alt="">
-    </div></a>
+    </span></a>
     
     </div>
     
 
 </div>
 <div class="image-box">
-            <img src="perfume.png" width="380px" height="188px" alt="">
+            <img src="perfume.png" width="380" height="188" alt="Perfume product card project">
 
             <div class="mask">
         <h3>Perfume Product Card</h3>
@@ -67,16 +63,15 @@
   button. Built with HTML <br>and CSS to
   create a clean shopping experience.
 </p>
-    <a href="https://namaninzayisenga45-ship-it.github.io/second/"><div id="imgs">
-    <img class="imgs1" src="./pricon/Ellipse 2.png" alt="">
+    <a class="project-launch-link" href="https://namaninzayisenga45-ship-it.github.io/second/" aria-label="View perfume product card project"><span class="project-launch-icon">
     <img class="imgs2" src="./pricon/Vector.png" alt="">
-    </div></a>
+    </span></a>
     
     </div>
     
             </div>
             <div class="image-box">
-            <img src="calc.png" width="380px" height="188px" alt="">
+            <img src="calc.png" width="380" height="188" alt="Calculator application project">
             <div class="mask">
         <h3>Calculator App</h3>
         <p>Need a calculator that works fast and accurately?<br>
@@ -84,10 +79,9 @@
     simple calculations, and a smooth, <br>
     user-friendly experience.”
     </p>
-    <a href="https://namaninzayisenga45-ship-it.github.io/calculator-app-main/"><div id="imgs">
-    <img class="imgs1" src="./pricon/Ellipse 2.png" alt="">
+    <a class="project-launch-link" href="https://namaninzayisenga45-ship-it.github.io/calculator-app-main/" aria-label="View calculator app project"><span class="project-launch-icon">
     <img class="imgs2" src="./pricon/Vector.png" alt="">
-    </div></a>
+    </span></a>
     
     </div>
     
@@ -95,7 +89,7 @@
         </div>
         <div class="second">
             <div class="image-box">
-            <img src="./project pics/WhatsApp Image 2026-09-08 at 3.23.37 PM 1.png" width="380px" height="188px" alt="">
+            <img src="./project pics/WhatsApp Image 2026-09-08 at 3.23.37 PM 1.png" width="380" height="188" alt="Dessert shopping cart project preview">
             <div class="mask">
         <h3>🍰 Dessert Cart</h3>
         <p>Need a website that makes ordering desserts easy?<br>
@@ -103,15 +97,14 @@
       experiences that help customers explore<br>
        desserts and order with ease.
     </p>
-    <a href="WhatsApp Image 2026-09-08 at 3.23.37 PM.jpeg"><div id="imgs">
-    <img class="imgs1" src="./pricon/Ellipse 2.png" alt="">
+    <a class="project-launch-link" href="WhatsApp Image 2026-09-08 at 3.23.37 PM.jpeg" aria-label="View dessert cart project preview"><span class="project-launch-icon">
     <img class="imgs2" src="./pricon/Vector.png" alt="">
-    </div></a>
+    </span></a>
             </div>
             </div>
 
             <div class="image-box">
-            <img src="./project pics/WhatsApp Image 2026-09-10 at 7.33.25 AM 1.png" width="380px" height="188px" alt="">
+            <img src="./project pics/WhatsApp Image 2026-09-10 at 7.33.25 AM 1.png" width="380" height="188" alt="Alight digital training project preview">
             <div class="mask">
         <h3>💻 Alight Digital Training</h3>
         <p>Need a digital platform that makes learning simple?<br>
@@ -119,15 +112,14 @@
            that make digital training content easy to<br>
             explore and understand.
     </p>
-    <a href="WhatsApp Image 2026-09-10 at 7.33.25 AM.jpeg"><div id="imgs">
-    <img class="imgs1" src="./pricon/Ellipse 2.png" alt="">
+    <a class="project-launch-link" href="WhatsApp Image 2026-09-10 at 7.33.25 AM.jpeg" aria-label="View Alight digital training project preview"><span class="project-launch-icon">
     <img class="imgs2" src="./pricon/Vector.png" alt="">
-    </div></a>
+    </span></a>
             </div>
             </div>
 
             <div class="image-box">
-            <img src="./project pics/WhatsApp Image 2026-09-17 at 8.44.46 AM 1.png" width="380px" height="188px" alt="">
+            <img src="./project pics/WhatsApp Image 2026-09-17 at 8.44.46 AM 1.png" width="380" height="188" alt="Travel planning website project preview">
             <div class="mask">
         <h3>✈️ Travel — We Organize Your Trip</h3>
         <p>Need a website that makes planning your trip easier?<br>
@@ -135,18 +127,16 @@
          that help people discover destinations and organize<br>
           their trips with confidence.
     </p>
-     <a href="./Group 10.png"><div id="imgs">
-   <img class="imgs1" src="./pricon/Ellipse 2.png" alt="">
+     <a class="project-launch-link" href="./Group 10.png" aria-label="View travel project preview"><span class="project-launch-icon">
     <img class="imgs2" src="./pricon/Vector.png" alt="">
-    </div></a>
-            </div>
-        </div>
+    </span></a>
+          </div>
+          </div>
         </div>
         <button type="button" class="see-more-classroom">
     See more
 </button>
-    
-    
+    </main>
     </div>
     
    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

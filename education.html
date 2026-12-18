@@ -1,51 +1,46 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="Explore NZAYISENGA Namani’s academic background, web development training, and practical projects.">
     <title>Education | NZAYISENGA Namani</title>
 
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="stylee.css">
-    
 </head>
 
-<body>
+<body class="site-palette">
 
-    
-    <div class="header" id="headera">
+    <!-- EXISTING PORTFOLIO NAVBAR -->
+    <header class="header site-header" id="headera">
 
         <div class="log">
-            <a href="index.html">
-                <img src="./logo.jpeg" alt="Namani Logo">
-            
+            <a href="index.html" aria-label="NZAYISENGA Namani home">
+                <img src="./logo.jpeg" alt="NZAYISENGA Namani">
+            </a>
         </div>
 
-        <div class="middle">
-            <a href="index.html" id="h">Home</a>
-            <a href="about.html" id="a">About</a>
-            <a href="Service.html" id="h">Service</a>
-            <a href="Skills.html" id="a">Skills</a>
-            <a href="project.html" id="h">Project</a>
-            <a href="blog.html" id="a">Blog</a>
-            <a href="contact.html" id="h">Contact me</a>
-            <a href="education.html" id="a">Education</a>
-        </div>
+        <nav class="middle" aria-label="Main navigation">
+            <a href="index.html" class="nav-blue">Home</a>
+            <a href="about.html" class="nav-gold">About</a>
+            <a href="education.html" class="nav-gold" aria-current="page">Education</a>
+            <a href="Service.html" class="nav-blue">Services</a>
+            <a href="Skills.html" class="nav-gold">Skills</a>
+            <a href="project.html" class="nav-blue">Projects</a>
+            <a href="blog.html" class="nav-gold">Blog</a>
+            <a href="contact.html" class="nav-blue">Contact</a>
+            <a href="login.html" class="nav-gold nav-login">Login</a>
 
-        <div class="reg">
-            <a href="login.html" id="log">Login</a>
-            <a href="signup.html" id="sign">Sign up</a>
-        </div>
+        </nav>
 
-    </div>
+    </header>
 
+    <main class="edu-main">
 
-    
-    <main>
-
-        <section class="edu-hero" id="home">
+        <!-- HERO SECTION -->
+        <section class="edu-hero" id="education-hero">
 
             <div class="edu-hero-content">
 
@@ -53,9 +48,7 @@
                     MY JOURNEY • MY KNOWLEDGE • MY FUTURE
                 </span>
 
-                <h1>
-                    My <span>Education</span>
-                </h1>
+                <h1>My <span>Education</span></h1>
 
                 <h2>Learning Today, Building Tomorrow.</h2>
 
@@ -77,25 +70,28 @@
                 </div>
 
                 <div class="edu-hero-stats">
-                    <div>
+
+                    <div class="edu-stat">
                         <strong>01</strong>
                         <span>Academic Background</span>
                     </div>
 
-                    <div>
+                    <div class="edu-stat">
                         <strong>02</strong>
                         <span>Coding Journey</span>
                     </div>
 
-                    <div>
+                    <div class="edu-stat">
                         <strong>03</strong>
                         <span>Practical Projects</span>
                     </div>
+
                 </div>
 
             </div>
 
             <div class="edu-hero-visual">
+
                 <div class="edu-visual-frame">
 
                     <div class="edu-visual-icon">🎓</div>
@@ -108,34 +104,32 @@
 
                     <div class="edu-visual-line"></div>
 
-                    <p>
-                        Turning knowledge into practical skills.
-                    </p>
+                    <p>Turning knowledge into practical skills.</p>
 
                 </div>
 
                 <div class="edu-floating-tag">
                     <span>✦</span> Always Growing
                 </div>
+
             </div>
 
         </section>
 
-
-       
+        <!-- ACADEMIC BACKGROUND -->
         <section class="edu-academic" id="academic">
 
             <div class="edu-section-heading">
+
                 <span class="edu-eyebrow">WHERE IT STARTED</span>
 
-                <h2>
-                    My Academic <span>Background</span>
-                </h2>
+                <h2>My Academic <span>Background</span></h2>
 
                 <p>
                     The educational experiences that helped shape
                     my knowledge and technical interests.
                 </p>
+
             </div>
 
             <div class="edu-timeline">
@@ -172,7 +166,6 @@
                     <div class="edu-card-symbol">🏗️</div>
 
                 </article>
-
 
                 <article class="edu-timeline-card">
 
@@ -212,43 +205,42 @@
 
         </section>
 
-
-        
+        <!-- PRACTICAL PROJECTS -->
         <section class="edu-projects" id="proof">
 
             <div class="edu-section-heading">
+
                 <span class="edu-eyebrow">LEARNING BY DOING</span>
 
-                <h2>
-                    Practical Learning <span>&amp; Projects</span>
-                </h2>
+                <h2>Practical Learning <span>&amp; Projects</span></h2>
 
                 <p>
                     I put my knowledge into practice by building
                     projects and improving my development skills.
                 </p>
+
             </div>
 
             <div class="edu-project-grid">
 
-                
+                <!-- PROJECT 1 -->
                 <article class="edu-project-card">
 
                     <button
                         type="button"
                         class="edu-image-button"
-                        data-image="./calculator-project.png"
+                        data-image="./calc.png"
                         data-title="Calculator Project"
-                        aria-label="View Calculator project image">
+                        aria-label="Preview Calculator project image">
 
                         <img
                             src="./calc.png"
                             alt="Screenshot of my calculator project"
                             loading="lazy">
 
-                        <a href="https://namaninzayisenga45-ship-it.github.io/calculator-app-main/"><span class="edu-image-overlay">
+                        <span class="edu-image-overlay">
                             View Screenshot ↗
-                        </span></a>
+                        </span>
 
                     </button>
 
@@ -270,28 +262,36 @@
                             <span>JavaScript</span>
                         </div>
 
+                        <a
+                            class="edu-project-link"
+                            href="https://namaninzayisenga45-ship-it.github.io/calculator-app-main/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Open Calculator ↗
+                        </a>
+
                     </div>
 
                 </article>
 
-
+                <!-- PROJECT 2 -->
                 <article class="edu-project-card">
 
                     <button
                         type="button"
                         class="edu-image-button"
-                        data-image="./portfolio-project.png"
+                        data-image="./Frame%2010%20(1.png"
                         data-title="Personal Portfolio"
-                        aria-label="View portfolio project image">
+                        aria-label="Preview Personal Portfolio project image">
 
                         <img
-                            src="./Frame 10 (1.png"
+                            src="./Frame%2010%20(1.png"
                             alt="Screenshot of my personal portfolio website"
                             loading="lazy">
 
-                        <a href="https://www.figma.com/design/s3BcynvNaETo8mU8vwVTqe/Untitled?node-id=2-2&t=X48bcbZCgB9T4WmZ-1"><span class="edu-image-overlay">
+                        <span class="edu-image-overlay">
                             View Screenshot ↗
-                        </span></a>
+                        </span>
 
                     </button>
 
@@ -313,29 +313,36 @@
                             <span>JavaScript</span>
                         </div>
 
+                        <a
+                            class="edu-project-link"
+                            href="https://www.figma.com/design/s3BcynvNaETo8mU8vwVTqe/Untitled?node-id=2-2&t=X48bcbZCgB9T4WmZ-1"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Open Design ↗
+                        </a>
+
                     </div>
 
                 </article>
 
-
-               
+                <!-- PROJECT 3 -->
                 <article class="edu-project-card">
 
                     <button
                         type="button"
                         class="edu-image-button"
-                        data-image="./shopping-cart-project.png"
+                        data-image="./project%20pics/WhatsApp%20Image%202026-09-08%20at%203.23.37%20PM%201.png"
                         data-title="Shopping Cart Project"
-                        aria-label="View shopping cart project image">
+                        aria-label="Preview Shopping Cart project image">
 
                         <img
-                            src="project pics/WhatsApp Image 2026-09-08 at 3.23.37 PM 1.png"
+                            src="./project%20pics/WhatsApp%20Image%202026-09-08%20at%203.23.37%20PM%201.png"
                             alt="Screenshot of my shopping cart project"
                             loading="lazy">
 
-                        <a href="WhatsApp Image 2026-09-08 at 3.23.37 PM.jpeg"><span class="edu-image-overlay">
+                        <span class="edu-image-overlay">
                             View Screenshot ↗
-                        </span></a>
+                        </span>
 
                     </button>
 
@@ -368,15 +375,12 @@
 
         </section>
 
-
-       
+        <!-- FUTURE GOALS -->
         <section class="edu-goals">
 
             <span class="edu-eyebrow">LOOKING AHEAD</span>
 
-            <h2>
-                My Journey Is Still <span>Growing.</span>
-            </h2>
+            <h2>My Journey Is Still <span>Growing.</span></h2>
 
             <p>
                 I am committed to learning, improving my technical
@@ -385,6 +389,7 @@
             </p>
 
             <div class="edu-hero-buttons">
+
                 <a href="Skills.html" class="edu-btn edu-btn-primary">
                     Explore My Skills
                 </a>
@@ -392,19 +397,21 @@
                 <a href="project.html" class="edu-btn edu-btn-outline">
                     See My Projects
                 </a>
+
             </div>
 
         </section>
 
     </main>
 
-
+    <!-- IMAGE PREVIEW -->
     <div
         class="edu-lightbox"
         id="eduLightbox"
         role="dialog"
         aria-modal="true"
         aria-label="Project screenshot preview"
+        aria-hidden="true"
         hidden>
 
         <button
@@ -416,27 +423,32 @@
         </button>
 
         <div class="edu-lightbox-content">
+
             <h3 id="eduLightboxTitle">Project Screenshot</h3>
 
-            <img id="eduLightboxImage" src="" alt="Project screenshot">
+            <img
+                id="eduLightboxImage"
+                src="./calc.png"
+                alt="Project screenshot">
 
             <p>Press Escape or click outside the image to close.</p>
+
         </div>
 
     </div>
 
-
-    
+    <!-- FOOTER -->
     <footer class="edu-footer">
 
-        <p>© <span id="eduYear"></span> NZAYISENGA Namani. All rights reserved.</p>
+        <p>
+            © <span id="eduYear"></span>
+            NZAYISENGA Namani. All rights reserved.
+        </p>
 
         <a href="index.html">Back to Home ↑</a>
 
     </footer>
 
-
-   
     <script src="education.js"></script>
 
 </body>

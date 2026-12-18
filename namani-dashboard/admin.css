@@ -2,15 +2,15 @@
 
 
 :root {
-    --bg: #0b0b0d;
-    --panel: #141416;
-    --panel-light: #1b1b1f;
-    --gold: #d4af37;
-    --gold-light: #f5d879;
-    --text: #f5f5f5;
-    --muted: #a5a5aa;
-    --border: rgba(212, 175, 55, 0.2);
-    --danger: #ff6262;
+    --bg: #050708;
+    --panel: #0d1415;
+    --panel-light: #121c1d;
+    --gold: #20D6B5;
+    --gold-light: #7BEED8;
+    --text: #f4fffd;
+    --muted: #91a7a4;
+    --border: rgba(32, 214, 181, 0.22);
+    --danger: #ff4d61;
     --radius: 14px;
 }
 
@@ -25,7 +25,13 @@ html {
 body {
     margin: 0;
     min-height: 100vh;
-    background: var(--bg);
+    background:
+        radial-gradient(
+            circle at 90% 8%,
+            rgba(255, 77, 97, 0.07),
+            transparent 28rem
+        ),
+        var(--bg);
     color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
 }
@@ -62,11 +68,8 @@ textarea:focus-visible {
     align-items: center;
     padding: 24px;
     background:
-        radial-gradient(
-            circle at top,
-            rgba(212, 175, 55, 0.12),
-            transparent 45%
-        ),
+        radial-gradient(circle at 85% 14%, rgba(255, 77, 97, 0.1), transparent 34%),
+        radial-gradient(circle at 15% 0, rgba(32, 214, 181, 0.11), transparent 42%),
         var(--bg);
 }
 
@@ -79,10 +82,21 @@ textarea:focus-visible {
     border-radius: 20px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
-#logoutButton{
-    background-color:rgb(0, 255, 255) ;
-    border-radius:30px;
+
+.login-card .logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--gold-light), #0e7564);
+    color: #07110f;
+    font-size: 28px;
+    font-weight: 800;
 }
+
 .login-logo {
     width: 64px;
     height: 64px;
@@ -91,8 +105,8 @@ textarea:focus-visible {
     justify-content: center;
     align-items: center;
     border-radius: 18px;
-    background: linear-gradient(135deg, var(--gold-light), #9b7620);
-    color: #111;
+    background: linear-gradient(135deg, var(--gold-light), #0e7564);
+    color: #07110f;
     font-size: 28px;
     font-weight: 800;
 }
@@ -104,10 +118,22 @@ textarea:focus-visible {
 }
 
 .login-card p {
-    margin: 10px 0 28px;
+    margin: 10px 0 20px;
     color: var(--muted);
     text-align: center;
     line-height: 1.6;
+}
+
+.login-card .message {
+    margin: 14px 0 0;
+}
+
+.login-card label {
+    display: block;
+    margin: 0 0 8px;
+    color: #e7e7e7;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 /* =========================
@@ -149,7 +175,7 @@ textarea:focus-visible {
 .form-group textarea:focus,
 .login-card input:focus {
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.08);
+    box-shadow: 0 0 0 3px rgba(32, 214, 181, 0.12);
     outline: none;
 }
 
@@ -181,8 +207,9 @@ textarea::placeholder {
 }
 
 .btn-gold:hover {
-    filter: brightness(1.08);
-    transform: translateY(-1px);
+    opacity: 0.86;
+    color: var(--gold-light);
+    transform: none;
 }
 
 .btn-outline {
@@ -192,7 +219,7 @@ textarea::placeholder {
 }
 
 .btn-outline:hover {
-    background: rgba(212, 175, 55, 0.08);
+    background: rgba(32, 214, 181, 0.08);
     border-color: var(--gold);
 }
 
@@ -211,6 +238,56 @@ textarea::placeholder {
     margin-top: 6px;
 }
 
+.gold-button {
+    display: inline-flex;
+    min-height: 44px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid rgba(32, 214, 181, 0.55);
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: #07110f;
+    font-weight: 700;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.gold-button:hover {
+    opacity: 0.86;
+    color: #0b5a4e;
+    transform: none;
+}
+
+.login-card .gold-button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.secondary-button {
+    display: inline-flex;
+    min-height: 42px;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 16px;
+    border: 1px solid #3c3b39;
+    border-radius: 9px;
+    background: #1b1b1f;
+    color: var(--text);
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.secondary-button:hover {
+    background: #242428;
+    border-color: var(--gold);
+    transform: none;
+}
+
+#logoutButton {
+    width: 100%;
+}
+
 /* =========================
    DASHBOARD LAYOUT
 ========================= */
@@ -227,9 +304,37 @@ textarea::placeholder {
     display: flex;
     flex-direction: column;
     width: 255px;
-    padding: 25px 16px;
-    background: #101012;
+    padding: 24px 18px;
+    background: #080e0f;
     border-right: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 5px 8px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand img {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    aspect-ratio: 4 / 1;
+    border-radius: 999px;
+    object-fit: contain;
+}
+
+.nav-label {
+    margin: 24px 8px 0;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
 }
 
 .sidebar-brand {
@@ -248,8 +353,8 @@ textarea::placeholder {
     justify-content: center;
     align-items: center;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--gold-light), #a17b22);
-    color: #111;
+    background: linear-gradient(135deg, var(--gold-light), #0e7564);
+    color: #07110f;
     font-weight: 900;
     font-size: 20px;
 }
@@ -272,7 +377,7 @@ textarea::placeholder {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-top: 30px;
+    margin-top: 18px;
 }
 
 .nav-link {
@@ -286,7 +391,7 @@ textarea::placeholder {
     border: 1px solid transparent;
     border-radius: 10px;
     text-align: left;
-    transition: 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-link:hover {
@@ -296,7 +401,7 @@ textarea::placeholder {
 
 .nav-link.active {
     color: var(--gold-light);
-    background: rgba(212, 175, 55, 0.09);
+    background: rgba(32, 214, 181, 0.09);
     border-color: var(--border);
 }
 
@@ -318,9 +423,22 @@ textarea::placeholder {
 
 
 .main-content {
+    display: flex;
+    flex-direction: column;
     width: calc(100% - 255px);
     min-width: 0;
+    min-height: 100vh;
     margin-left: 255px;
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(32, 214, 181, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(32, 214, 181, 0.025) 1px, transparent 1px),
+        radial-gradient(
+            ellipse at 100% 0,
+            rgba(255, 77, 97, 0.08),
+            transparent 34rem
+        );
+    background-size: 46px 46px, 46px 46px, auto;
 }
 
 .topbar {
@@ -333,14 +451,17 @@ textarea::placeholder {
     gap: 20px;
     min-height: 82px;
     padding: 18px 32px;
-    background: rgba(11, 11, 13, 0.92);
+    background: rgba(5, 7, 8, 0.92);
     border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 18px rgba(255, 77, 97, 0.08);
     backdrop-filter: blur(14px);
 }
 
-.topbar h1 {
+.topbar h1,
+.topbar h2 {
     margin: 0;
     font-size: 23px;
+    line-height: 1.25;
 }
 
 .topbar p {
@@ -355,12 +476,51 @@ textarea::placeholder {
     gap: 12px;
 }
 
+.topbar-title .eyebrow {
+    margin: 0 0 5px;
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.topbar-title h2 {
+    color: var(--text);
+}
+
 .admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 9px 13px;
-    border: 1px solid var(--border);
+    border: 1px solid rgba(255, 77, 97, 0.32);
     border-radius: 30px;
+    background: rgba(255, 77, 97, 0.06);
     color: var(--gold-light);
     font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.admin-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--danger);
+    box-shadow: 0 0 10px rgba(255, 77, 97, 0.75);
+    animation: alertPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes alertPulse {
+    50% {
+        opacity: 0.48;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-dot {
+        animation: none;
+    }
 }
 
 .menu-button {
@@ -375,17 +535,53 @@ textarea::placeholder {
 }
 
 .content-area {
-    padding: 32px;
+    width: 100%;
+    max-width: 1500px;
+    flex: 1;
+    margin: 0 auto;
+    padding: 34px clamp(20px, 3vw, 42px) 20px;
 }
 
 .page {
     width: 100%;
     animation: pageAppear 0.25s ease;
 }
-.gold-button{
-    background-color: rgb(0, 255, 255) ;;
-    border-radius: 30px;
-    
+
+.page > .eyebrow {
+    margin: 0 0 10px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.page > h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.2;
+}
+
+.page > h1 span {
+    color: var(--gold-light);
+}
+
+.page > .muted {
+    margin: 0 0 26px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.muted {
+    color: var(--muted);
+    line-height: 1.6;
 }
 @keyframes pageAppear {
     from {
@@ -431,11 +627,26 @@ textarea::placeholder {
 
 .stat-card {
     position: relative;
+    display: flex;
+    min-height: 150px;
+    flex-direction: column;
+    align-items: flex-start;
     overflow: hidden;
     padding: 23px;
-    background: linear-gradient(145deg, #19191c, #111113);
+    background: linear-gradient(145deg, #101819, #080e0f);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+}
+
+.stat-card::before {
+    position: absolute;
+    top: 0;
+    left: 23px;
+    width: 34px;
+    height: 2px;
+    content: "";
+    background: var(--danger);
+    box-shadow: 0 0 10px rgba(255, 77, 97, 0.45);
 }
 
 .stat-card::after {
@@ -445,21 +656,25 @@ textarea::placeholder {
     width: 110px;
     height: 110px;
     content: "";
-    border: 1px solid rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(32, 214, 181, 0.12);
     border-radius: 50%;
-    box-shadow: 0 0 0 15px rgba(212, 175, 55, 0.025);
+    box-shadow: 0 0 0 15px rgba(32, 214, 181, 0.025);
 }
 
 .stat-card p {
-    margin: 0 0 16px;
+    margin: 0 0 12px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
 }
 
+.stat-card h2,
 .stat-card h3 {
     margin: 0;
     color: var(--gold-light);
-    font-size: 32px;
+    font-size: 34px;
+    line-height: 1;
 }
 
 .stat-icon {
@@ -469,7 +684,7 @@ textarea::placeholder {
     width: 39px;
     height: 39px;
     margin-bottom: 18px;
-    background: rgba(212, 175, 55, 0.1);
+    background: rgba(32, 214, 181, 0.1);
     border-radius: 10px;
     color: var(--gold);
     font-size: 19px;
@@ -480,16 +695,47 @@ textarea::placeholder {
 ========================= */
 
 .panel {
+    position: relative;
     padding: 24px;
     margin-bottom: 24px;
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+    box-shadow: 0 12px 38px rgba(0, 0, 0, 0.2);
+}
+
+.panel::before {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    width: 2px;
+    height: 30px;
+    content: "";
+    border-radius: 0 2px 2px 0;
+    background: var(--danger);
+    box-shadow: 0 0 10px rgba(255, 77, 97, 0.4);
 }
 
 .panel h2,
 .panel h3 {
     margin-top: 0;
+}
+
+.panel > h2 {
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+.panel > .eyebrow {
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.panel > .muted {
+    color: var(--muted);
 }
 
 .panel-heading {
@@ -510,6 +756,92 @@ textarea::placeholder {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+}
+
+.admin-form,
+#blogForm {
+    display: grid;
+    gap: 10px;
+}
+
+.admin-form label,
+#blogForm label {
+    margin-top: 5px;
+    color: #e7e7e7;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-form input:not([type="hidden"]),
+.admin-form textarea,
+#blogForm input:not([type="hidden"]),
+#blogForm textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #343438;
+    border-radius: 9px;
+    background: #0d0d0f;
+    color: var(--text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus,
+#blogForm input:focus,
+#blogForm textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(32, 214, 181, 0.12);
+    outline: none;
+}
+
+.admin-form textarea,
+#blogForm textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+#blogContent {
+    min-height: 240px;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.content-list {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    margin-top: 14px;
+}
+
+.content-list > .muted {
+    margin: 0;
+    color: var(--muted);
+}
+
+.message {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.error {
+    color: var(--danger);
+}
+
+#statusMessage:not(.hidden) {
+    margin-top: 14px;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: rgba(32, 214, 181, 0.05);
 }
 
 /* =========================
@@ -588,7 +920,7 @@ textarea::placeholder {
     display: inline-block;
     margin-bottom: 10px;
     padding: 5px 9px;
-    background: rgba(212, 175, 55, 0.1);
+    background: rgba(32, 214, 181, 0.1);
     color: var(--gold-light);
     border-radius: 20px;
     font-size: 11px;
@@ -626,10 +958,14 @@ textarea::placeholder {
 ========================= */
 
 .dashboard-footer {
-    padding: 20px 32px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding: 20px 0 28px;
     color: #77777d;
     font-size: 12px;
-    text-align: center;
 }
 
 /* =========================
@@ -668,7 +1004,8 @@ textarea::placeholder {
         padding: 14px 18px;
     }
 
-    .topbar h1 {
+    .topbar h1,
+    .topbar h2 {
         font-size: 19px;
     }
 
@@ -705,7 +1042,9 @@ textarea::placeholder {
     }
 
     .dashboard-footer {
-        padding: 20px 15px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 0;
     }
 }
 
@@ -718,7 +1057,8 @@ textarea::placeholder {
         gap: 10px;
     }
 
-    .topbar h1 {
+    .topbar h1,
+    .topbar h2 {
         font-size: 17px;
     }
 
@@ -736,13 +1076,29 @@ textarea::placeholder {
     }
 }
 
-#blogContent{
-   
-    height: 20px;
-    width:200px;
+body.site-palette {
+    background-color: var(--bg);
+    color: var(--text);
 }
-.brand img{
-    width: 200px;
-    height: 50px;
-    border-radius: 150px;
+
+body.site-palette :is(a, button):hover,
+body.site-palette :is(a, button):focus-visible,
+body.site-palette .nav-link.active {
+    color: var(--gold-light);
+}
+
+body.site-palette .btn-danger:hover,
+body.site-palette .btn-danger:focus-visible {
+    color: var(--danger);
+}
+
+body.site-palette :is(button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+body.site-palette input::placeholder,
+body.site-palette textarea::placeholder {
+    color: var(--muted);
+    opacity: 1;
 }
