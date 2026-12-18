@@ -436,30 +436,35 @@ cancelBlogEdit.addEventListener("click", resetBlogForm);
 ================================= */
 
 async function loadProjects() {
-    
     const list = document.getElementById("projectsList");
+    list.textContent = "Loading projects...";
 
-    const { data, error } = await supabase
-        .from("projects")
-        .select("*")
-        .order("created_at", { ascending: false });
+    let projects;
+    try {
+        const { data, error } = await supabase
+            .from("projects")
+            .select("*")
+            .order("created_at", { ascending: false });
 
-    if (error) {
+        if (error) throw error;
+
+        projects = data ?? [];
+    } catch (error) {
         list.textContent = "Projects could not be loaded: " + error.message;
         return;
     }
 
     document.getElementById("projectCount").textContent =
-        data.length;
+        projects.length;
 
     list.replaceChildren();
 
-    if (!data.length) {
+    if (!projects.length) {
         list.textContent = "No projects have been added yet.";
         return;
     }
 
-    data.forEach((project) => {
+    projects.forEach((project) => {
         const item = document.createElement("article");
         item.className = "project-item";
 

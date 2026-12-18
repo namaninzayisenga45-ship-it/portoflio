@@ -1992,6 +1992,17 @@ body.menu-open {
     gap: clamp(14px, 2.5vw, 32px);
 }
 
+.project #portfolioProjects .project-load-status {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+}
+
+.project #portfolioProjects .project-load-status.is-error {
+    color: #ffb4b4;
+}
+
 .project .image-box {
     width: 100%;
     height: auto;

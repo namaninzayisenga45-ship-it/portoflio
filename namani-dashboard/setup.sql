@@ -99,8 +99,23 @@ on public.blogs;
 drop policy if exists "Admin can manage blogs"
 on public.blogs;
 
-drop policy if exists "Admin can manage projects"
-on public.projects;
+do $$
+declare
+    existing_policy record;
+begin
+    for existing_policy in
+        select policyname
+        from pg_policies
+        where schemaname = 'public'
+          and tablename = 'projects'
+    loop
+        execute format(
+            'drop policy %I on public.projects',
+            existing_policy.policyname
+        );
+    end loop;
+end;
+$$;
 
 drop policy if exists "Admin can manage skills"
 on public.skills;
@@ -158,7 +173,43 @@ with check (
 );
 
 -- =========================================
--- 11. ADMIN-ONLY SKILLS MANAGEMENT
+-- 11. PUBLIC PROJECT READ ACCESS
+-- =========================================
+
+create policy "Projects are publicly readable"
+on public.projects
+for select
+to anon, authenticated
+using (true);
+
+revoke all on table public.projects from public, anon, authenticated;
+grant select on table public.projects to anon, authenticated;
+grant insert, update, delete on table public.projects to authenticated;
+
+do $$
+begin
+    if not exists (
+        select 1
+        from pg_publication
+        where pubname = 'supabase_realtime'
+    ) then
+        raise exception 'The supabase_realtime publication does not exist.';
+    end if;
+
+    if not exists (
+        select 1
+        from pg_publication_tables
+        where pubname = 'supabase_realtime'
+          and schemaname = 'public'
+          and tablename = 'projects'
+    ) then
+        alter publication supabase_realtime add table public.projects;
+    end if;
+end;
+$$;
+
+-- =========================================
+-- 12. ADMIN-ONLY SKILLS MANAGEMENT
 -- =========================================
 
 create policy "Admin can manage skills"
@@ -175,7 +226,7 @@ with check (
 );
 
 -- =========================================
--- 12. ADMIN CAN READ MESSAGES
+-- 13. ADMIN CAN READ MESSAGES
 -- =========================================
 
 create policy "Admin can read messages"
@@ -188,7 +239,7 @@ using (
 );
 
 -- =========================================
--- 13. PUBLIC CONTACT FORM SUBMISSIONS
+-- 14. PUBLIC CONTACT FORM SUBMISSIONS
 -- =========================================
 -- Allows visitors to send messages from your
 -- portfolio without giving them read access.

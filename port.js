@@ -145,55 +145,165 @@ if (menuToggle && menuOverlay && mainMenu) {
 }
 
 
-/* LOAD NEW PROJECTS FROM SUPABASE */
+const portfolioProjectsContainer =
+    document.getElementById("portfolioProjects");
 
-if (window.supabase) {
+function showPortfolioProjectsMessage(message, isError = false) {
+    if (!portfolioProjectsContainer) return;
+
+    const status = document.createElement("p");
+    status.className = "project-load-status";
+    status.setAttribute("role", "status");
+    status.textContent = message;
+
+    if (isError) {
+        status.classList.add("is-error");
+    }
+
+    portfolioProjectsContainer.replaceChildren(status);
+}
+
+if (portfolioProjectsContainer) {
+    showPortfolioProjectsMessage("Loading projects...");
+}
+
+if (window.supabase?.createClient) {
     const projectDatabase = window.supabase.createClient(
         "https://ohkvknhqbknocrytirbp.supabase.co",
         "sb_publishable_E_TagxG-byimvX81ZsEGOw_F-gUyL45"
     );
 
     async function loadPortfolioProjects() {
-        const container = document.getElementById("portfolioProjects");
+        if (!portfolioProjectsContainer) return;
 
-        if (!container) return;
+        try {
+            const { data, error } = await projectDatabase
+                .from("projects")
+                .select("id, title, description, image_url, project_url")
+                .order("created_at", { ascending: false });
 
-        const { data, error } = await projectDatabase
-            .from("projects")
-            .select("id, title, description, image_url, project_url")
-            .order("created_at", { ascending: false });
+            if (error) throw error;
 
-        if (error) {
-            console.error("Projects could not load:", error.message);
-            return;
-        }
-
-        data.forEach((project) => {
-            const card = document.createElement("div");
-            card.className = "image-box";
-
-            if (project.image_url) {
-                const image = document.createElement("img");
-                image.src = project.image_url;
-                image.alt = project.title;
-                image.width = 380;
-                image.height = 188;
-                card.appendChild(image);
+            if (!data?.length) {
+                showPortfolioProjectsMessage(
+                    "No projects have been added through the dashboard yet."
+                );
+                return;
             }
 
-            const mask = document.createElement("div");
-            mask.className = "mask";
+            const cards = data.map((project) => {
+                const card = document.createElement("div");
+                card.className = "image-box";
 
-            const heading = document.createElement("h3");
-            heading.textContent = project.title;
+                if (project.image_url) {
+                    const image = document.createElement("img");
+                    image.src = project.image_url;
+                    image.alt = project.title;
+                    image.width = 380;
+                    image.height = 188;
+                    card.appendChild(image);
+                }
 
-            const description = document.createElement("p");
-            description.textContent = project.description || "";
+                const mask = document.createElement("div");
+                mask.className = "mask";
 
-            mask.append(heading, description);
-            card.appendChild(mask);
-            container.appendChild(card);
-        });
+                const heading = document.createElement("h3");
+                heading.textContent = project.title;
+
+                const description = document.createElement("p");
+                description.textContent = project.description || "";
+
+                mask.append(heading, description);
+
+                if (project.project_url) {
+                    let projectUrl;
+
+                    try {
+                        const parsedUrl = new URL(
+                            project.project_url,
+                            window.location.href
+                        );
+
+                        if (["http:", "https:"].includes(parsedUrl.protocol)) {
+                            projectUrl = parsedUrl.href;
+                        }
+                    } catch (error) {
+                        console.warn(
+                            `Project "${project.title}" has an invalid URL.`,
+                            error
+                        );
+                    }
+
+                    if (projectUrl) {
+                        const link = document.createElement("a");
+                        link.className = "project-launch-link";
+                        link.href = projectUrl;
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        link.setAttribute(
+                            "aria-label",
+                            `View ${project.title}`
+                        );
+
+                        const icon = document.createElement("span");
+                        icon.className = "project-launch-icon";
+
+                        const iconImage = document.createElement("img");
+                        iconImage.className = "imgs2";
+                        iconImage.src = "./pricon/Vector.png";
+                        iconImage.alt = "";
+
+                        icon.appendChild(iconImage);
+                        link.appendChild(icon);
+                        mask.appendChild(link);
+                    }
+                }
+
+                card.appendChild(mask);
+                return card;
+            });
+
+            portfolioProjectsContainer.replaceChildren(...cards);
+        } catch (error) {
+            console.error("Projects could not load:", error);
+            showPortfolioProjectsMessage(
+                "Projects are temporarily unavailable. Please try again later.",
+                true
+            );
+        }
+    }
+
+    if (portfolioProjectsContainer) {
+        void loadPortfolioProjects();
+
+        projectDatabase
+            .channel("public-projects")
+            .on(
+                "postgres_changes",
+                { event: "*", schema: "public", table: "projects" },
+                () => {
+                    void loadPortfolioProjects();
+                }
+            )
+            .subscribe((status, error) => {
+                if (status === "SUBSCRIBED") {
+                    void loadPortfolioProjects();
+                }
+
+                if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+                    console.error(
+                        "Live project updates could not be started:",
+                        error || status
+                    );
+
+                    const warning = document.createElement("p");
+                    warning.className = "project-load-status is-error";
+                    warning.setAttribute("role", "status");
+                    warning.textContent =
+                        "Live updates are unavailable. Reload this page to see new projects.";
+                    portfolioProjectsContainer.appendChild(warning);
+                }
+            });
     }
 
 async function loadPortfolioSkills() {
@@ -229,7 +339,6 @@ async function loadPortfolioSkills() {
 
 
 
-    loadPortfolioProjects();
     loadPortfolioSkills();
 
 
@@ -272,6 +381,13 @@ async function loadPortfolioSkills() {
 
 }
 
+if (portfolioProjectsContainer && !window.supabase?.createClient) {
+    console.error("Supabase client could not be loaded for portfolio projects.");
+    showPortfolioProjectsMessage(
+        "Projects are temporarily unavailable. Please try again later.",
+        true
+    );
+}
 
 
 function goToBlog() {
