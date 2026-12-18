@@ -72,10 +72,18 @@ a{
 #log{ text-decoration: none;
     justify-content: space-around;
     padding-right: 0px;
+    background-color: white;
+    color:#00A1DE;
+    padding-right: 13px;
+    border-radius: 15px;
   
 }
  #sign{ text-decoration: none;
     color: #008b8b;
+    background-color: white;
+    color:#00A1DE;
+    /* padding-right: 13px;*/
+    border-radius: 15px; 
 }
 #h{    text-decoration: none;
        background: linear-gradient(to right, #00A1DE,#E5BE01);

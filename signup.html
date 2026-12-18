@@ -29,11 +29,13 @@
     <nav class="menubar" id="mainMenu">
         <a href="index.html" id="h">Home</a>
         <a href="about.html" id="a">About</a>
+        <a href="education.html" id="a">Education</a>
         <a href="Service.html" id="h">Services</a>
         <a href="Skills.html" id="a">Skills</a>
         <a href="project.html" id="h">Project</a>
         <a href="blog.html" id="a">Blog</a>
         <a href="contact.html" id="h">Contact me</a>
+        
     </nav>
                     <a href="index.html">Home</a>
                 </h4>
@@ -152,7 +154,7 @@
 
                 <div class="link">
 
-                    <div id="iner">
+                    <!-- <div id="iner">
 
                         <img
                             src="./contfb.png"
@@ -161,7 +163,7 @@
 
                         Continue with Facebook
 
-                    </div>
+                    </div> -->
 
 
                     <div id="iner">
@@ -254,6 +256,7 @@ form.addEventListener("submit", async function (event) {
 });
 
 // Google signup
+
 async function socialSignup(provider, clickedButton) {
     clickedButton.style.pointerEvents = "none";
 
@@ -262,17 +265,20 @@ async function socialSignup(provider, clickedButton) {
             provider,
             options: {
                 redirectTo: window.location.origin +
-                    window.location.pathname
+                    window.location.pathname,
+                skipBrowserRedirect: false
             }
         });
 
         if (error) throw error;
 
     } catch (error) {
-        alert(error.message || "Social signup failed. Please try again.");
+        console.error("Social login error:", error);
+        alert(error.message || "Social login failed. Please try again.");
         clickedButton.style.pointerEvents = "auto";
     }
 }
+
 
 // First button = Facebook, second button = Google
 if (socialButtons[0]) {
